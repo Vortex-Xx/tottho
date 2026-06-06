@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function SearchPage() {
   const allGuides = getAllGuides();
-  const searchItems = buildSearchIndex(allGuides);
+  const searchItems = buildSearchIndex(allGuides, 'en');
 
   return (
     <div className="mx-auto max-w-7xl w-full px-4 py-8 sm:px-6 lg:px-8">
@@ -47,7 +47,7 @@ export default function SearchPage() {
           </div>
         </div>
       }>
-        <SearchContainer items={searchItems} />
+        <SearchContainer items={searchItems} guides={allGuides} locale="en" />
       </Suspense>
 
     </div>

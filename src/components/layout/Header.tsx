@@ -5,12 +5,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import { SITE_NAME, CATEGORIES } from '@/lib/constants';
+import { getCategoryText, getLocaleFromPath, localizedPath, switchLocalePath, ui } from '@/lib/i18n';
 
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const locale = getLocaleFromPath(pathname);
+  const copy = ui[locale];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,28 +38,28 @@ export default function Header() {
           
           {/* Logo Section */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-black">
+            <Link href={localizedPath(locale, '/')} className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-black">
               <span className="bg-black text-white px-2 py-0.5 rounded font-bold text-lg font-mono">T</span>
               <span>{SITE_NAME}</span>
-              <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-400 bg-neutral-100 px-1.5 py-0.5 rounded ml-1.5 hidden sm:inline-block">BD Services</span>
+              <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-400 bg-neutral-100 px-1.5 py-0.5 rounded ml-1.5 hidden sm:inline-block">{copy.badge}</span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <Link 
-              href="/" 
+              href={localizedPath(locale, '/')} 
               className={`text-sm font-medium hover:text-black transition-colors ${
                 pathname === '/' ? 'text-black font-semibold' : 'text-neutral-600'
               }`}
             >
-              Home
+              {copy.home}
             </Link>
 
             {/* Services Dropdown */}
             <div className="relative group">
               <button className="flex items-center gap-1 text-sm font-medium text-neutral-600 hover:text-black transition-colors py-2 cursor-pointer">
-                Services
+                {copy.services}
                 <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
               </button>
               
@@ -64,35 +67,41 @@ export default function Header() {
                 {CATEGORIES.map((category) => (
                   <Link
                     key={category.slug}
-                    href={`/guides/${category.slug}`}
+                    href={localizedPath(locale, `/guides/${category.slug}`)}
                     className="block rounded-md px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-black transition-colors"
                   >
-                    <div className="font-semibold">{category.name}</div>
-                    <div className="text-xs text-neutral-400 truncate">{category.description}</div>
+                    <div className="font-semibold">{getCategoryText(category.slug, locale).name}</div>
+                    <div className="text-xs text-neutral-400 truncate">{getCategoryText(category.slug, locale).description}</div>
                   </Link>
                 ))}
               </div>
             </div>
 
             <Link 
-              href="/about" 
+              href={localizedPath(locale, '/about')} 
               className={`text-sm font-medium hover:text-black transition-colors ${
                 pathname === '/about' ? 'text-black font-semibold' : 'text-neutral-600'
               }`}
             >
-              About
+              {copy.about}
             </Link>
           </nav>
 
           {/* Search Trigger and Mobile Menu Toggle */}
           <div className="flex items-center gap-4">
             <button 
-              onClick={() => window.location.href = '/search'}
+              onClick={() => window.location.href = localizedPath(locale, '/search')}
               className="flex items-center justify-center p-2 text-neutral-600 hover:text-black hover:bg-neutral-50 rounded-md transition-all cursor-pointer"
               aria-label="Open Search"
             >
               <Search className="h-5 w-5" />
             </button>
+            <Link
+              href={switchLocalePath(pathname, locale === 'bn' ? 'en' : 'bn')}
+              className="hidden sm:inline-flex rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs font-mono font-bold text-neutral-600 hover:border-black hover:text-black"
+            >
+              {copy.switchTo}
+            </Link>
             
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -111,41 +120,48 @@ export default function Header() {
         <div className="md:hidden border-b border-neutral-200 bg-white">
           <div className="space-y-1 px-4 py-4 pb-6">
             <Link
-              href="/"
+              href={localizedPath(locale, '/')}
               onClick={() => setIsOpen(false)}
               className={`block rounded-md px-3 py-2 text-base font-medium hover:bg-neutral-50 hover:text-black ${
                 pathname === '/' ? 'bg-neutral-50 text-black font-semibold' : 'text-neutral-600'
               }`}
             >
-              Home
+              {copy.home}
             </Link>
             
             <div className="px-3 py-2">
-              <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Services</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">{copy.services}</div>
               <div className="grid grid-cols-1 gap-1 pl-2 border-l border-neutral-100">
                 {CATEGORIES.map((category) => (
                   <Link
                     key={category.slug}
-                    href={`/guides/${category.slug}`}
+                    href={localizedPath(locale, `/guides/${category.slug}`)}
                     onClick={() => setIsOpen(false)}
                     className={`block rounded-md px-3 py-1.5 text-sm font-medium hover:text-black ${
                       pathname === `/guides/${category.slug}` ? 'text-black font-semibold' : 'text-neutral-500'
                     }`}
                   >
-                    {category.name}
+                    {getCategoryText(category.slug, locale).name}
                   </Link>
                 ))}
               </div>
             </div>
 
             <Link
-              href="/about"
+              href={localizedPath(locale, '/about')}
               onClick={() => setIsOpen(false)}
               className={`block rounded-md px-3 py-2 text-base font-medium hover:bg-neutral-50 hover:text-black ${
                 pathname === '/about' ? 'bg-neutral-50 text-black font-semibold' : 'text-neutral-600'
               }`}
             >
-              About
+              {copy.about}
+            </Link>
+            <Link
+              href={switchLocalePath(pathname, locale === 'bn' ? 'en' : 'bn')}
+              onClick={() => setIsOpen(false)}
+              className="block rounded-md px-3 py-2 text-base font-medium text-neutral-600 hover:bg-neutral-50 hover:text-black"
+            >
+              {copy.switchTo}
             </Link>
           </div>
         </div>

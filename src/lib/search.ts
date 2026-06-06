@@ -1,4 +1,5 @@
 import { Guide } from './types';
+import { getCategoryText, getGuideText, Locale } from './i18n';
 
 export interface SearchItem {
   title: string;
@@ -7,11 +8,11 @@ export interface SearchItem {
   description: string;
 }
 
-export function buildSearchIndex(guides: Guide[]): SearchItem[] {
+export function buildSearchIndex(guides: Guide[], locale: Locale = 'en'): SearchItem[] {
   return guides.map(guide => ({
-    title: guide.frontmatter.title,
+    title: getGuideText(guide, locale).title,
     slug: guide.slug,
     category: guide.category,
-    description: guide.frontmatter.description
+    description: `${getGuideText(guide, locale).description} ${getCategoryText(guide.category, locale).name}`
   }));
 }

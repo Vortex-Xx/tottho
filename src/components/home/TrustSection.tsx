@@ -1,6 +1,13 @@
 import { ShieldAlert, BookOpen, Sparkles } from 'lucide-react';
+import { Locale, ui } from '@/lib/i18n';
 
-export default function TrustSection() {
+interface TrustSectionProps {
+  locale?: Locale;
+}
+
+export default function TrustSection({ locale = 'en' }: TrustSectionProps) {
+  const copy = ui[locale];
+
   return (
     <section className="py-16 bg-neutral-50/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -8,10 +15,10 @@ export default function TrustSection() {
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl">
-            Why Trust Tottho?
+            {copy.whyTrust}
           </h2>
           <p className="text-sm text-neutral-500 leading-relaxed">
-            We provide verified, up-to-date guide information, ensuring you never run into unexpected issues at government desks.
+            {copy.whyTrustText}
           </p>
         </div>
 
@@ -24,10 +31,10 @@ export default function TrustSection() {
               <ShieldAlert className="h-5 w-5" />
             </span>
             <h3 className="text-base font-bold text-black font-display mb-2">
-              Official Sourced Only
+              {copy.officialSourced}
             </h3>
             <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
-              We never crowdsource our guide materials. Every step is curated directly from official government portals and gazettes.
+              {copy.officialSourcedText}
             </p>
           </div>
 
@@ -37,10 +44,10 @@ export default function TrustSection() {
               <BookOpen className="h-5 w-5" />
             </span>
             <h3 className="text-base font-bold text-black font-display mb-2">
-              Plain English Structure
+              {copy.plainLanguage}
             </h3>
             <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
-              We translate convoluted jargon into step-by-step numbered instructions that are easy to follow and act on.
+              {copy.plainLanguageText}
             </p>
           </div>
 
@@ -50,10 +57,10 @@ export default function TrustSection() {
               <Sparkles className="h-5 w-5" />
             </span>
             <h3 className="text-base font-bold text-black font-display mb-2">
-              Manually Reviewed
+              {copy.manuallyReviewed}
             </h3>
             <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
-              All guides undergo revision cycles as regulations evolve. No cold-starts, no outdated instructions.
+              {copy.manuallyReviewedText}
             </p>
           </div>
 

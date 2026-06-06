@@ -1,16 +1,19 @@
 import { Guide } from '@/lib/types';
 import { CATEGORIES } from '@/lib/constants';
 import GuideCard from '@/components/shared/GuideCard';
+import { getCategoryText, Locale, ui } from '@/lib/i18n';
 
 interface RecentlyUpdatedProps {
   guides: Guide[];
+  locale?: Locale;
 }
 
-export default function RecentlyUpdated({ guides }: RecentlyUpdatedProps) {
+export default function RecentlyUpdated({ guides, locale = 'en' }: RecentlyUpdatedProps) {
   if (!guides || guides.length === 0) return null;
+  const copy = ui[locale];
 
   const getCategoryName = (slug: string) => {
-    return CATEGORIES.find(c => c.slug === slug)?.name || slug;
+    return getCategoryText(slug, locale).name || CATEGORIES.find(c => c.slug === slug)?.name || slug;
   };
 
   return (
@@ -20,10 +23,10 @@ export default function RecentlyUpdated({ guides }: RecentlyUpdatedProps) {
         {/* Header */}
         <div className="max-w-2xl mb-12">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl">
-            Recently Updated Guides
+            {copy.recentlyUpdated}
           </h2>
           <p className="mt-2 text-sm text-neutral-500 leading-relaxed">
-            Stay informed with the latest procedures, fee schedules, and requirements for Bangladesh public services.
+            {copy.recentlyUpdatedText}
           </p>
         </div>
 
@@ -34,6 +37,7 @@ export default function RecentlyUpdated({ guides }: RecentlyUpdatedProps) {
               key={`${guide.category}-${guide.slug}`}
               guide={guide}
               categoryName={getCategoryName(guide.category)}
+              locale={locale}
             />
           ))}
         </div>

@@ -123,6 +123,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             lastUpdated={guide.frontmatter.lastUpdated}
             categoryName={categoryName}
             categorySlug={category}
+            locale="en"
           />
 
           {/* Ad Slot: Top */}
@@ -133,6 +134,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             cost={guide.frontmatter.estimatedCost}
             time={guide.frontmatter.processingTime}
             difficulty={guide.frontmatter.difficulty}
+            locale="en"
           />
 
           {/* MDX Compiled Guide Body */}
@@ -185,7 +187,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </dl>
             </div>
             
-            <PrintButton />
+            <PrintButton label="Print Guide" />
           </div>
         </aside>
 

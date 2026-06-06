@@ -63,5 +63,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...categoryPages, ...guidePages];
+  const banglaStaticPages: MetadataRoute.Sitemap = [
+    '',
+    '/search',
+    '/about',
+    '/privacy',
+    '/terms',
+    '/disclaimer',
+  ].map((path) => ({
+    url: `${SITE_URL}/bn${path}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: path === '' ? 0.95 : 0.7,
+  }));
+
+  const banglaCategoryPages: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
+    url: `${SITE_URL}/bn/guides/${cat.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  const banglaGuidePages: MetadataRoute.Sitemap = allGuides.map((guide) => ({
+    url: `${SITE_URL}/bn/guides/${guide.category}/${guide.slug}`,
+    lastModified: new Date(guide.frontmatter.lastUpdated),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
+
+  return [
+    ...staticPages,
+    ...categoryPages,
+    ...guidePages,
+    ...banglaStaticPages,
+    ...banglaCategoryPages,
+    ...banglaGuidePages,
+  ];
 }

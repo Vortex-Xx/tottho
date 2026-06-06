@@ -71,6 +71,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               key={guide.slug}
               guide={guide}
               categoryName={cat.name}
+              locale="en"
             />
           ))}
         </div>

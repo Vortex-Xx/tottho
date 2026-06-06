@@ -2,6 +2,7 @@ import Link from 'next/link';
 import * as Icons from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { Locale, localizedPath } from '@/lib/i18n';
 
 interface ServiceCardProps {
   name: string;
@@ -9,16 +10,17 @@ interface ServiceCardProps {
   iconName: string;
   description: string;
   guideCount?: number;
+  locale?: Locale;
 }
 
-export function ServiceCard({ name, slug, iconName, description, guideCount = 0 }: ServiceCardProps) {
+export function ServiceCard({ name, slug, iconName, description, guideCount = 0, locale = 'en' }: ServiceCardProps) {
   // Dynamically resolve icon or fallback to FileText
   const iconMap = Icons as unknown as Record<string, ComponentType<LucideProps>>;
   const LucideIcon = iconMap[iconName] || Icons.FileText;
 
   return (
     <Link 
-      href={`/guides/${slug}`}
+      href={localizedPath(locale, `/guides/${slug}`)}
       className="group block border border-neutral-200 p-6 rounded-md hover:border-black transition-all bg-white shadow-sm hover:shadow-md"
     >
       <div className="flex items-center justify-between mb-4">
@@ -27,7 +29,7 @@ export function ServiceCard({ name, slug, iconName, description, guideCount = 0 
         </span>
         {guideCount > 0 && (
           <span className="text-[10px] font-mono font-bold text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-full">
-            {guideCount} {guideCount === 1 ? 'guide' : 'guides'}
+            {guideCount} {locale === 'bn' ? 'গাইড' : guideCount === 1 ? 'guide' : 'guides'}
           </span>
         )}
       </div>

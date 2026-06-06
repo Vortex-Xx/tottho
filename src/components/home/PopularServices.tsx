@@ -1,11 +1,15 @@
 import { CATEGORIES } from '@/lib/constants';
 import ServiceCard from '@/components/shared/ServiceCard';
+import { getCategoryText, Locale, ui } from '@/lib/i18n';
 
 interface PopularServicesProps {
   guideCounts: Record<string, number>;
+  locale?: Locale;
 }
 
-export default function PopularServices({ guideCounts }: PopularServicesProps) {
+export default function PopularServices({ guideCounts, locale = 'en' }: PopularServicesProps) {
+  const copy = ui[locale];
+
   return (
     <section className="py-16 bg-neutral-50/50 border-b border-neutral-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -13,10 +17,10 @@ export default function PopularServices({ guideCounts }: PopularServicesProps) {
         {/* Header */}
         <div className="max-w-2xl mb-12">
           <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-3xl">
-            Popular Services
+            {copy.popularServices}
           </h2>
           <p className="mt-2 text-sm text-neutral-500 leading-relaxed">
-            Select a service category below to view detailed, verified guides on required documents, fee structures, and application procedures.
+            {copy.popularServicesText}
           </p>
         </div>
 
@@ -25,11 +29,12 @@ export default function PopularServices({ guideCounts }: PopularServicesProps) {
           {CATEGORIES.map((category) => (
             <ServiceCard
               key={category.slug}
-              name={category.name}
+              name={getCategoryText(category.slug, locale).name}
               slug={category.slug}
               iconName={category.icon}
-              description={category.description}
+              description={getCategoryText(category.slug, locale).description}
               guideCount={guideCounts[category.slug] || 0}
+              locale={locale}
             />
           ))}
         </div>

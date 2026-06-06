@@ -1,16 +1,20 @@
 import { DollarSign, Clock, BarChart } from 'lucide-react';
+import { Locale, ui } from '@/lib/i18n';
 
 interface QuickSummaryProps {
   cost: string;
   time: string;
   difficulty: 'Easy' | 'Moderate' | 'Hard';
+  locale?: Locale;
 }
 
-export function QuickSummary({ cost, time, difficulty }: QuickSummaryProps) {
+export function QuickSummary({ cost, time, difficulty, locale = 'en' }: QuickSummaryProps) {
+  const copy = ui[locale];
+
   return (
     <div className="my-6 border-2 border-black p-5 rounded-md bg-white">
       <h3 className="text-xs font-bold uppercase tracking-widest text-black mb-4 font-mono">
-        Guide Quick Summary
+        {copy.quickSummary}
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         
@@ -21,7 +25,7 @@ export function QuickSummary({ cost, time, difficulty }: QuickSummaryProps) {
           </span>
           <div className="space-y-0.5">
             <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-              Estimated Cost
+              {copy.estimatedCost}
             </span>
             <span className="block text-sm font-semibold text-black">
               {cost}
@@ -36,7 +40,7 @@ export function QuickSummary({ cost, time, difficulty }: QuickSummaryProps) {
           </span>
           <div className="space-y-0.5">
             <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-              Processing Time
+              {copy.processingTime}
             </span>
             <span className="block text-sm font-semibold text-black">
               {time}
@@ -51,7 +55,7 @@ export function QuickSummary({ cost, time, difficulty }: QuickSummaryProps) {
           </span>
           <div className="space-y-0.5">
             <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-              Difficulty
+              {copy.difficulty}
             </span>
             <span className="block text-sm font-semibold text-black">
               {difficulty}

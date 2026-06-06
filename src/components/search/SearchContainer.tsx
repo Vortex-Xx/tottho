@@ -7,14 +7,19 @@ import { Search, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { SearchItem } from '@/lib/search';
 import { CATEGORIES } from '@/lib/constants';
+import { getCategoryText, getGuideText, Locale, localizedPath, ui } from '@/lib/i18n';
+import { Guide } from '@/lib/types';
 
 interface SearchContainerProps {
   items: SearchItem[];
+  guides?: Guide[];
+  locale?: Locale;
 }
 
-export default function SearchContainer({ items }: SearchContainerProps) {
+export default function SearchContainer({ items, guides = [], locale = 'en' }: SearchContainerProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const copy = ui[locale];
 
   // Get initial query from URL search parameters
   const initialQuery = searchParams.get('q') || '';
@@ -55,7 +60,7 @@ export default function SearchContainer({ items }: SearchContainerProps) {
     } else {
       params.delete('q');
     }
-    const nextUrl = params.toString() ? `/search?${params.toString()}` : '/search';
+    const nextUrl = params.toString() ? `${localizedPath(locale, '/search')}?${params.toString()}` : localizedPath(locale, '/search');
     router.replace(nextUrl);
   };
 
@@ -66,7 +71,12 @@ export default function SearchContainer({ items }: SearchContainerProps) {
   };
 
   const getCategoryName = (slug: string) => {
-    return CATEGORIES.find(c => c.slug === slug)?.name || slug;
+    return getCategoryText(slug, locale).name || CATEGORIES.find(c => c.slug === slug)?.name || slug;
+  };
+
+  const getItemText = (item: SearchItem) => {
+    const guide = guides.find((entry) => entry.category === item.category && entry.slug === item.slug);
+    return guide ? getGuideText(guide, locale) : { title: item.title, description: item.description };
   };
 
   return (
@@ -77,7 +87,7 @@ export default function SearchContainer({ items }: SearchContainerProps) {
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-400" />
         <input
           type="text"
-          placeholder="Type keywords to filter guides (e.g. renewal fee, medical test)..."
+          placeholder={copy.searchPlaceholder}
           value={query}
           onChange={handleInputChange}
           className="w-full rounded-md border border-neutral-300 bg-white py-3.5 pl-12 pr-4 text-sm text-black placeholder-neutral-400 focus:border-black focus:outline-none transition-all shadow-sm"
@@ -95,7 +105,7 @@ export default function SearchContainer({ items }: SearchContainerProps) {
               : 'border border-neutral-200 text-neutral-500 hover:text-black hover:border-black'
           }`}
         >
-          All Guides
+          {locale === 'bn' ? 'সব গাইড' : 'All Guides'}
         </button>
         {CATEGORIES.map((cat) => (
           <button
@@ -118,19 +128,19 @@ export default function SearchContainer({ items }: SearchContainerProps) {
           {results.map((item) => (
             <Link
               key={`${item.category}-${item.slug}`}
-              href={`/guides/${item.category}/${item.slug}`}
+              href={localizedPath(locale, `/guides/${item.category}/${item.slug}`)}
               className="group block border border-neutral-200 p-6 rounded-md hover:border-black bg-white transition-all shadow-sm hover:shadow"
             >
               <div className="flex items-center gap-2 mb-2.5">
                 <span className="bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider">
-                  {getCategoryName(item.category)}
-                </span>
-              </div>
-              <h3 className="text-base font-bold text-black group-hover:underline decoration-1 underline-offset-4 font-display mb-1.5">
-                {item.title}
+                {getCategoryName(item.category)}
+              </span>
+            </div>
+            <h3 className="text-base font-bold text-black group-hover:underline decoration-1 underline-offset-4 font-display mb-1.5">
+                {getItemText(item).title}
               </h3>
               <p className="text-xs text-neutral-500 line-clamp-2 leading-relaxed">
-                {item.description}
+                {getItemText(item).description}
               </p>
             </Link>
           ))}
@@ -138,9 +148,9 @@ export default function SearchContainer({ items }: SearchContainerProps) {
       ) : (
         <div className="flex flex-col items-center justify-center py-16 text-center border border-dashed border-neutral-200 rounded-md bg-neutral-50/50">
           <AlertCircle className="h-8 w-8 text-neutral-400 mb-3" />
-          <h3 className="text-sm font-bold text-black font-display">No Guides Found</h3>
+          <h3 className="text-sm font-bold text-black font-display">{locale === 'bn' ? 'কোনো গাইড পাওয়া যায়নি' : 'No Guides Found'}</h3>
           <p className="text-xs text-neutral-400 mt-1 max-w-xs leading-relaxed">
-            Try adjusting your search keywords or checking a different service category.
+            {locale === 'bn' ? 'অন্য শব্দ লিখে বা ভিন্ন সেবা বিভাগ বেছে আবার চেষ্টা করুন।' : 'Try adjusting your search keywords or checking a different service category.'}
           </p>
         </div>
       )}

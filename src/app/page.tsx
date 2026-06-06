@@ -45,13 +45,13 @@ export default function HomePage() {
     <>
       <JsonLd schema={websiteSchema} />
       
-      <HeroSection />
+      <HeroSection locale="en" />
       
-      <PopularServices guideCounts={guideCounts} />
+      <PopularServices guideCounts={guideCounts} locale="en" />
       
-      <RecentlyUpdated guides={recentlyUpdated} />
+      <RecentlyUpdated guides={recentlyUpdated} locale="en" />
       
-      <TrustSection />
+      <TrustSection locale="en" />
     </>
   );
 }
