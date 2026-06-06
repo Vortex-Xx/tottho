@@ -34,7 +34,7 @@ export default function DisclaimerPage() {
           
           <h2 className="text-base font-bold text-black font-display pt-2">1. Government Non-Affiliation</h2>
           <p className="leading-relaxed">
-            {SITE_NAME} is a private, independent website. <strong>We are NOT associated, affiliated, authorized, endorsed by, or in any way officially connected with the Government of the People's Republic of Bangladesh</strong> or any government agency, department, commission, or office.
+            {SITE_NAME} is a private, independent website. <strong>We are NOT associated, affiliated, authorized, endorsed by, or in any way officially connected with the Government of the People&apos;s Republic of Bangladesh</strong> or any government agency, department, commission, or office.
           </p>
           <p className="leading-relaxed">
             All services, department names, logo symbols, brand marks, and acronyms mentioned across our guides (including but not limited to BRTA, Department of Immigration & Passports, National Identity Registration Wing, NIDW, National Board of Revenue, NBR) are trademarks or registered trademarks of their respective official holders. Mentioning them does not imply any affiliation with or endorsement by them.

@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Menu, X, ChevronDown, FileText } from 'lucide-react';
-import { SITE_NAME, NAV_LINKS, CATEGORIES } from '@/lib/constants';
+import { Search, Menu, X, ChevronDown } from 'lucide-react';
+import { SITE_NAME, CATEGORIES } from '@/lib/constants';
 
 
 export default function Header() {
@@ -23,11 +23,6 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Close mobile menu on path changes
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   return (
     <header className={`sticky top-0 z-40 w-full transition-all duration-200 border-b no-print ${
@@ -117,6 +112,7 @@ export default function Header() {
           <div className="space-y-1 px-4 py-4 pb-6">
             <Link
               href="/"
+              onClick={() => setIsOpen(false)}
               className={`block rounded-md px-3 py-2 text-base font-medium hover:bg-neutral-50 hover:text-black ${
                 pathname === '/' ? 'bg-neutral-50 text-black font-semibold' : 'text-neutral-600'
               }`}
@@ -131,6 +127,7 @@ export default function Header() {
                   <Link
                     key={category.slug}
                     href={`/guides/${category.slug}`}
+                    onClick={() => setIsOpen(false)}
                     className={`block rounded-md px-3 py-1.5 text-sm font-medium hover:text-black ${
                       pathname === `/guides/${category.slug}` ? 'text-black font-semibold' : 'text-neutral-500'
                     }`}
@@ -143,6 +140,7 @@ export default function Header() {
 
             <Link
               href="/about"
+              onClick={() => setIsOpen(false)}
               className={`block rounded-md px-3 py-2 text-base font-medium hover:bg-neutral-50 hover:text-black ${
                 pathname === '/about' ? 'bg-neutral-50 text-black font-semibold' : 'text-neutral-600'
               }`}

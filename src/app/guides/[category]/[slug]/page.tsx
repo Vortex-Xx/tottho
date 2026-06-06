@@ -3,12 +3,13 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getGuideBySlug, getAllGuides, getCategoryBySlug } from '@/lib/content';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
-import { useMDXComponents } from '@/mdx-components';
+import { getMDXComponents } from '@/mdx-components';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import GuideHeader from '@/components/guide/GuideHeader';
 import QuickSummary from '@/components/guide/QuickSummary';
 import RelatedGuides from '@/components/guide/RelatedGuides';
 import AdPlaceholder from '@/components/shared/AdPlaceholder';
+import PrintButton from '@/components/shared/PrintButton';
 import JsonLd from '@/components/seo/JsonLd';
 
 // Enforce strict static routing (404 on invalid parameters)
@@ -72,7 +73,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const categoryName = cat ? cat.name : category;
 
   // Custom components for MDX compilation
-  const mdxComponents = useMDXComponents({});
+  const mdxComponents = getMDXComponents();
 
   // Article Schema Markup
   const articleSchema = {
@@ -160,7 +161,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 Requirements Overview
               </h3>
               <p className="text-xs text-neutral-500 leading-relaxed">
-                Make sure you check the required documents list and print this guide for offline use. This process doesn't require complex agent facilitation.
+                Make sure you check the required documents list and print this guide for offline use. This process does not require complex agent facilitation.
               </p>
             </div>
             
@@ -184,12 +185,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </dl>
             </div>
             
-            <button
-              onClick={() => window.print()}
-              className="w-full text-center rounded-md border border-black bg-white hover:bg-neutral-50 text-black py-2.5 text-xs font-mono font-bold transition-colors shadow-sm select-none cursor-pointer"
-            >
-              Print Guide
-            </button>
+            <PrintButton />
           </div>
         </aside>
 

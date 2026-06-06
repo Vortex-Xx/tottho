@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Fuse from 'fuse.js';
-import { Search, Calendar, Tag, AlertCircle } from 'lucide-react';
+import { Search, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { SearchItem } from '@/lib/search';
 import { CATEGORIES } from '@/lib/constants';
@@ -20,11 +20,6 @@ export default function SearchContainer({ items }: SearchContainerProps) {
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-
-  // Sync state if URL changes
-  useEffect(() => {
-    setQuery(searchParams.get('q') || '');
-  }, [searchParams]);
 
   // Set up Fuse.js
   const fuse = useMemo(() => {
@@ -60,7 +55,8 @@ export default function SearchContainer({ items }: SearchContainerProps) {
     } else {
       params.delete('q');
     }
-    router.replace(`/search?${params.toString()}`);
+    const nextUrl = params.toString() ? `/search?${params.toString()}` : '/search';
+    router.replace(nextUrl);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

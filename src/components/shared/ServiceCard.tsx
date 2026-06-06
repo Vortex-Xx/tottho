@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import * as Icons from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
+import type { ComponentType } from 'react';
 
 interface ServiceCardProps {
   name: string;
@@ -11,7 +13,8 @@ interface ServiceCardProps {
 
 export function ServiceCard({ name, slug, iconName, description, guideCount = 0 }: ServiceCardProps) {
   // Dynamically resolve icon or fallback to FileText
-  const LucideIcon = (Icons as any)[iconName] || Icons.FileText;
+  const iconMap = Icons as unknown as Record<string, ComponentType<LucideProps>>;
+  const LucideIcon = iconMap[iconName] || Icons.FileText;
 
   return (
     <Link 

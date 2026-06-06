@@ -44,12 +44,12 @@ export default function TermsPage() {
             <li>Use the materials for any commercial purpose, or for any public display (commercial or non-commercial).</li>
             <li>Attempt to decompile or reverse engineer any software or component contained on the website.</li>
             <li>Remove any copyright or other proprietary notations from the materials.</li>
-            <li>Transfer the materials to another person or "mirror" the materials on any other server.</li>
+            <li>Transfer the materials to another person or &quot;mirror&quot; the materials on any other server.</li>
           </ul>
 
           <h2 className="text-base font-bold text-black font-display pt-4">2. Disclaimer</h2>
           <p className="leading-relaxed">
-            The materials on {SITE_NAME} are provided on an 'as is' basis. {SITE_NAME} makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+            The materials on {SITE_NAME} are provided on an &apos;as is&apos; basis. {SITE_NAME} makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
           </p>
           <p className="leading-relaxed">
             Further, {SITE_NAME} does not warrant or make any representations concerning the accuracy, likely results, or reliability of the use of the materials on its website or otherwise relating to such materials or on any sites linked to this site.

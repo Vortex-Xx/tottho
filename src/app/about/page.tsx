@@ -64,7 +64,11 @@ export default function AboutPage() {
             Non-Affiliation Notice
           </h2>
           <p className="leading-relaxed text-neutral-500 italic text-xs border-l-2 border-neutral-300 pl-4 my-6">
-            {SITE_NAME} is an independent, private information portal. We are not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Government of the People's Republic of Bangladesh, the Bangladesh Road Transport Authority (BRTA), the Department of Immigration and Passports, the Election Commission, or any other government agency. All official website links are provided solely for user utility.
+            {SITE_NAME} is an independent, private information portal. We are not affiliated, associated,
+            authorized, endorsed by, or in any way officially connected with the Government of the
+            People&apos;s Republic of Bangladesh, the Bangladesh Road Transport Authority (BRTA), the
+            Department of Immigration and Passports, the Election Commission, or any other government
+            agency. All official website links are provided solely for user utility.
           </p>
 
         </div>

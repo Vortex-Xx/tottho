@@ -2,7 +2,9 @@ import { MetadataRoute } from 'next';
 import { getAllGuides } from '@/lib/content';
 import { SITE_URL, CATEGORIES } from '@/lib/constants';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export const dynamic = 'force-static';
+
+export default function sitemap(): MetadataRoute.Sitemap {
   const allGuides = getAllGuides();
   
   // Base site pages
