@@ -1,22 +1,21 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { getGuideBySlug, getAllGuides, getCategoryBySlug } from '@/lib/content';
+import { SITE_NAME, SITE_URL } from '@/lib/constants';
+import { getMDXComponents } from '@/mdx-components';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
-import BanglaGuideOverview from '@/components/guide/BanglaGuideOverview';
 import GuideHeader from '@/components/guide/GuideHeader';
 import QuickSummary from '@/components/guide/QuickSummary';
 import RelatedGuides from '@/components/guide/RelatedGuides';
 import AdPlaceholder from '@/components/shared/AdPlaceholder';
 import PrintButton from '@/components/shared/PrintButton';
 import JsonLd from '@/components/seo/JsonLd';
-import { getMDXComponents } from '@/mdx-components';
-import { getAllGuides, getCategoryBySlug, getGuideBySlug } from '@/lib/content';
-import { SITE_NAME, SITE_URL } from '@/lib/constants';
-import { getCategoryText, getGuideText, ui } from '@/lib/i18n';
 
+// Enforce strict static routing (404 on invalid parameters)
 export const dynamicParams = false;
 
-interface BanglaGuidePageProps {
+interface GuidePageProps {
   params: Promise<{
     category: string;
     slug: string;
@@ -24,23 +23,26 @@ interface BanglaGuidePageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllGuides().map((guide) => ({
+  const allGuides = getAllGuides();
+  return allGuides.map((guide) => ({
     category: guide.category,
     slug: guide.slug,
   }));
 }
 
-export async function generateMetadata({ params }: BanglaGuidePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const { category, slug } = await params;
   const guide = getGuideBySlug(category, slug);
-  if (!guide) return {};
 
-  const guideText = getGuideText(guide, 'bn');
+  if (!guide) {
+    return {};
+  }
+
   return {
-    title: guideText.title,
-    description: guideText.description,
+    title: guide.frontmatter.title,
+    description: guide.frontmatter.description,
     alternates: {
-      canonical: `/bn/guides/${category}/${slug}`,
+      canonical: `/guides/${category}/${slug}`,
       languages: {
         en: `/guides/${category}/${slug}`,
         bn: `/bn/guides/${category}/${slug}`,
@@ -48,29 +50,41 @@ export async function generateMetadata({ params }: BanglaGuidePageProps): Promis
     },
     openGraph: {
       type: 'article',
-      title: guideText.title,
-      description: guideText.description,
-      url: `${SITE_URL}/bn/guides/${category}/${slug}`,
+      title: guide.frontmatter.title,
+      description: guide.frontmatter.description,
+      url: `/en/guides/${category}/${slug}`,
       publishedTime: guide.frontmatter.lastUpdated,
       authors: [SITE_NAME],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.frontmatter.title,
+      description: guide.frontmatter.description,
     },
   };
 }
 
-export default async function BanglaGuidePage({ params }: BanglaGuidePageProps) {
+export default async function GuidePage({ params }: GuidePageProps) {
   const { category, slug } = await params;
   const guide = getGuideBySlug(category, slug);
-  if (!guide || !getCategoryBySlug(category)) notFound();
+  const allGuides = getAllGuides();
 
-  const guideText = getGuideText(guide, 'bn');
-  const categoryText = getCategoryText(category, 'bn');
+  if (!guide) {
+    notFound();
+  }
+
+  const cat = getCategoryBySlug(category);
+  const categoryName = cat ? cat.name : category;
+
+  // Custom components for MDX compilation
   const mdxComponents = getMDXComponents();
 
+  // Article Schema Markup
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: guideText.title,
-    description: guideText.description,
+    headline: guide.frontmatter.title,
+    description: guide.frontmatter.description,
     datePublished: guide.frontmatter.lastUpdated,
     dateModified: guide.frontmatter.lastUpdated,
     author: {
@@ -83,98 +97,99 @@ export default async function BanglaGuidePage({ params }: BanglaGuidePageProps) 
       name: SITE_NAME,
       url: SITE_URL,
     },
-    inLanguage: 'bn',
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${SITE_URL}/bn/guides/${category}/${slug}`,
+      '@id': `/en/guides/${category}/${slug}`,
     },
   };
 
   return (
     <div className="mx-auto max-w-7xl w-full px-4 py-8 sm:px-6 lg:px-8">
+      {/* Article & JSON-LD Schemas */}
       <JsonLd schema={articleSchema} />
-      <Breadcrumbs
+      
+      {/* Breadcrumbs */}
+      <Breadcrumbs 
         items={[
-          { label: categoryText.name, href: `/bn/guides/${category}` },
-          { label: guideText.title },
-        ]}
+          { label: categoryName, href: `/guides/${category}` },
+          { label: guide.frontmatter.title }
+        ]} 
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Main Content Area */}
         <article className="lg:col-span-8">
-          <GuideHeader
-            title={guideText.title}
+          
+          {/* Guide Heading Info */}
+          <GuideHeader 
+            title={guide.frontmatter.title}
             lastUpdated={guide.frontmatter.lastUpdated}
-            categoryName={categoryText.name}
+            categoryName={categoryName}
             categorySlug={category}
-            locale="bn"
+            locale="en"
           />
 
+          {/* Ad Slot: Top */}
           <AdPlaceholder position="top" />
 
+          {/* Summary Box */}
           <QuickSummary
             cost={guide.frontmatter.estimatedCost}
             time={guide.frontmatter.processingTime}
-            difficulty={guide.frontmatter.difficulty}
-            locale="bn"
+            locale="en"
           />
 
-          <BanglaGuideOverview title={guideText.title} summary={guideText.summary} steps={guideText.steps} />
+          {/* MDX Compiled Guide Body */}
+          <div className="prose prose-neutral max-w-none my-6">
+            <MDXRemote source={guide.content} components={mdxComponents} />
+          </div>
 
-          <details className="my-6 rounded-md border border-neutral-200 bg-white">
-            <summary className="cursor-pointer px-5 py-4 text-sm font-bold text-black">
-              {ui.bn.englishDetails}
-            </summary>
-            <div className="prose prose-neutral max-w-none border-t border-neutral-100 px-5 pb-5">
-              <MDXRemote source={guide.content} components={mdxComponents} />
-            </div>
-          </details>
-
+          {/* Ad Slot: Bottom */}
           <AdPlaceholder position="bottom" />
 
-          <RelatedGuides
+          {/* Related Guides navigation list */}
+          <RelatedGuides 
             relatedSlugs={guide.frontmatter.relatedGuides}
-            allGuides={getAllGuides()}
+            allGuides={allGuides}
             currentSlug={slug}
             currentCategory={category}
-            locale="bn"
           />
+
         </article>
 
+        {/* Sidebar Info/Checklist (Desktop Only) */}
         <aside className="hidden lg:block lg:col-span-4 no-print">
           <div className="sticky top-24 border border-neutral-200 p-6 rounded-md bg-neutral-50/50 space-y-6">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-black font-mono mb-2">
-                {ui.bn.requirementsOverview}
+                Requirements Overview
               </h3>
               <p className="text-xs text-neutral-500 leading-relaxed">
-                {ui.bn.requirementsText}
+                Make sure you check the required documents list and print this guide for offline use. This process does not require complex agent facilitation.
               </p>
             </div>
-
+            
             <div className="border-t border-neutral-200 pt-4">
               <h4 className="text-xs font-bold uppercase tracking-wider text-black font-mono mb-3">
-                {ui.bn.keyMetrics}
+                Key Metrics
               </h4>
               <dl className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <dt className="text-neutral-400 font-mono">{ui.bn.cost}</dt>
+                  <dt className="text-neutral-400 font-mono">Cost</dt>
                   <dd className="font-semibold text-neutral-800">{guide.frontmatter.estimatedCost}</dd>
                 </div>
                 <div>
-                  <dt className="text-neutral-400 font-mono">{ui.bn.time}</dt>
+                  <dt className="text-neutral-400 font-mono">Time</dt>
                   <dd className="font-semibold text-neutral-800">{guide.frontmatter.processingTime}</dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="text-neutral-400 font-mono">{ui.bn.difficulty}</dt>
-                  <dd className="font-semibold text-neutral-800">{guide.frontmatter.difficulty}</dd>
                 </div>
               </dl>
             </div>
-
-            <PrintButton label={ui.bn.printGuide} />
+            
+            <PrintButton label="Print Guide" />
           </div>
         </aside>
+
       </div>
     </div>
   );

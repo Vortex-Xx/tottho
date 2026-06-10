@@ -10,7 +10,7 @@ export function isLocale(value: string): value is Locale {
 }
 
 export function localePrefix(locale: Locale) {
-  return locale === 'bn' ? '/bn' : '';
+  return locale === 'en' ? '/en' : '';
 }
 
 export function localizedPath(locale: Locale, path: string) {
@@ -19,12 +19,19 @@ export function localizedPath(locale: Locale, path: string) {
 }
 
 export function getLocaleFromPath(pathname: string): Locale {
-  return pathname === '/bn' || pathname.startsWith('/bn/') ? 'bn' : 'en';
+  return pathname.startsWith('/en') ? 'en' : 'bn';
 }
 
 export function switchLocalePath(pathname: string, nextLocale: Locale) {
-  const withoutLocale = pathname === '/bn' ? '/' : pathname.replace(/^\/bn(?=\/)/, '');
-  return localizedPath(nextLocale, withoutLocale || '/');
+  if (nextLocale === 'en') {
+    // Switch to English: add /en prefix
+    const cleanPath = pathname === '/' ? '' : pathname;
+    return `/en${cleanPath}` || '/en';
+  } else {
+    // Switch to Bangla: remove /en prefix
+    const withoutLocale = pathname === '/en' ? '/' : pathname.replace(/^\/en(?=\/)/, '');
+    return withoutLocale || '/';
+  }
 }
 
 export const ui = {

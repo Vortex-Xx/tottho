@@ -22,7 +22,6 @@ export interface GuideFrontmatter {
   featured?: boolean;
   estimatedCost: string;
   processingTime: string;
-  difficulty: 'Easy' | 'Moderate' | 'Hard';
   requiredDocuments: string[];
   commonMistakes: CommonMistake[];
   faqs: FAQItem[];

@@ -6,9 +6,9 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const allGuides = getAllGuides();
-  
-  // Base site pages
-  const staticPages: MetadataRoute.Sitemap = [
+
+  // Bangla (default) base site pages
+  const banglaStaticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
       lastModified: new Date(),
@@ -47,56 +47,59 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Category index pages
-  const categoryPages: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
+  // Bangla category pages
+  const banglaCategoryPages: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
     url: `${SITE_URL}/guides/${cat.slug}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
-  // Individual guide pages
-  const guidePages: MetadataRoute.Sitemap = allGuides.map((guide) => ({
+  // Bangla guide pages
+  const banglaGuidePages: MetadataRoute.Sitemap = allGuides.map((guide) => ({
     url: `${SITE_URL}/guides/${guide.category}/${guide.slug}`,
     lastModified: new Date(guide.frontmatter.lastUpdated),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
-  const banglaStaticPages: MetadataRoute.Sitemap = [
-    '',
-    '/search',
-    '/about',
-    '/privacy',
-    '/terms',
-    '/disclaimer',
+  // English base site pages
+  const englishStaticPages: MetadataRoute.Sitemap = [
+    '/en',
+    '/en/search',
+    '/en/about',
+    '/en/privacy',
+    '/en/terms',
+    '/en/disclaimer',
   ].map((path) => ({
-    url: `${SITE_URL}/bn${path}`,
+    url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',
-    priority: path === '' ? 0.95 : 0.7,
+    priority: path === '/en' ? 0.95 : 0.6,
   }));
 
-  const banglaCategoryPages: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
-    url: `${SITE_URL}/bn/guides/${cat.slug}`,
+  // English category pages
+  const englishCategoryPages: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
+    url: `${SITE_URL}/en/guides/${cat.slug}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',
-    priority: 0.8,
+    priority: 0.7,
   }));
 
-  const banglaGuidePages: MetadataRoute.Sitemap = allGuides.map((guide) => ({
-    url: `${SITE_URL}/bn/guides/${guide.category}/${guide.slug}`,
+  // English guide pages
+  const englishGuidePages: MetadataRoute.Sitemap = allGuides.map((guide) => ({
+    url: `${SITE_URL}/en/guides/${guide.category}/${guide.slug}`,
     lastModified: new Date(guide.frontmatter.lastUpdated),
     changeFrequency: 'monthly',
-    priority: 0.9,
+    priority: 0.85,
   }));
 
   return [
-    ...staticPages,
-    ...categoryPages,
-    ...guidePages,
     ...banglaStaticPages,
     ...banglaCategoryPages,
     ...banglaGuidePages,
+    ...englishStaticPages,
+    ...englishCategoryPages,
+    ...englishGuidePages,
   ];
 }

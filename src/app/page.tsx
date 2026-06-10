@@ -3,37 +3,36 @@ import HeroSection from '@/components/home/HeroSection';
 import PopularServices from '@/components/home/PopularServices';
 import RecentlyUpdated from '@/components/home/RecentlyUpdated';
 import TrustSection from '@/components/home/TrustSection';
-import { getAllGuides } from '@/lib/content';
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
 import JsonLd from '@/components/seo/JsonLd';
+import { getAllGuides } from '@/lib/content';
+import { SITE_NAME, SITE_URL } from '@/lib/constants';
+import { ui } from '@/lib/i18n';
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Bangladesh Government Process Simplifier`,
-  description: SITE_DESCRIPTION,
+  title: `${SITE_NAME} বাংলা - সরকারি কাজ সহজ ভাষায়`,
+  description: ui.bn.siteDescription,
   alternates: {
     canonical: '/',
+    languages: {
+      en: '/en',
+      bn: '/',
+    },
   },
 };
 
-export default function HomePage() {
+export default function BanglaHomePage() {
   const allGuides = getAllGuides();
-  
-  // Calculate guide count per category
   const guideCounts: Record<string, number> = {};
   allGuides.forEach((guide) => {
     guideCounts[guide.category] = (guideCounts[guide.category] || 0) + 1;
   });
 
-  // Get recently updated guides (max 3)
-  const recentlyUpdated = allGuides.slice(0, 3);
-
-  // WebSite Schema Markup
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SITE_NAME,
-    url: SITE_URL,
-    description: SITE_DESCRIPTION,
+    name: `${SITE_NAME} বাংলা`,
+    url: `${SITE_URL}`,
+    description: ui.bn.siteDescription,
     potentialAction: {
       '@type': 'SearchAction',
       target: `${SITE_URL}/search?q={search_term_string}`,
@@ -44,14 +43,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd schema={websiteSchema} />
-      
-      <HeroSection locale="en" />
-      
-      <PopularServices guideCounts={guideCounts} locale="en" />
-      
-      <RecentlyUpdated guides={recentlyUpdated} locale="en" />
-      
-      <TrustSection locale="en" />
+      <HeroSection locale="bn" />
+      <PopularServices guideCounts={guideCounts} locale="bn" />
+      <RecentlyUpdated guides={allGuides.slice(0, 3)} locale="bn" />
+      <TrustSection locale="bn" />
     </>
   );
 }
