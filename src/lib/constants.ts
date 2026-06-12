@@ -1,7 +1,7 @@
 import { Category } from './types';
 
 export const SITE_NAME = 'Tottho';
-export const SITE_URL = 'https://tottho.com';
+export const SITE_URL = 'https://tottho.pages.dev';
 export const SITE_DESCRIPTION = 'Confusing Bangladesh government processes, simplified into clear, step-by-step, trustworthy guides.';
 
 export const CATEGORIES: Category[] = [
